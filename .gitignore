@@ -1,0 +1,8 @@
+# roblox exports
+*.rbxm
+*.rbxl
+*.rbxlx
+
+# documentation
+/docs/
+mkdocs.yml

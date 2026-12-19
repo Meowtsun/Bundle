@@ -1,0 +1,11 @@
+[package]
+name = "meowtsun/bundle"
+description = "A lightweight ModuleScript loader for Roblox"
+version = "1.0.0"
+authors = ["meowtsun"]
+
+registry = "https://github.com/UpliftGames/wally-index"
+realm = "shared"
+license = "MIT"
+
+[dependencies]
