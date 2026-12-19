@@ -14,7 +14,7 @@ end
 const function formatTime(seconds: number)
 	return if seconds > 1e-3
 		then string.format('%.2fms', seconds * 1e3)
-		else string.format('%dµs', seconds * 1e6)
+		else string.format('%dus', seconds * 1e6)
 end
 
 
