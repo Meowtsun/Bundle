@@ -3,46 +3,46 @@ local Bundle = { }
 type group = typeof(Bundle.group())
 
 
-const function runAndTime(fn, ...)
-	const initial = os.clock()
-	const result = fn(...)
-	const elapsed = os.clock() - initial
+local function runAndTime(fn, ...)
+	local initial = os.clock()
+	local result = fn(...)
+	local elapsed = os.clock() - initial
 	return elapsed, result
 end
 
 
-const function formatTime(seconds: number)
+local function formatTime(seconds: number)
 	return if seconds > 1e-3
 		then string.format('%.2fms', seconds * 1e3)
 		else string.format('%dus', seconds * 1e6)
 end
 
 
-const function buildLoader(source: ModuleScript, label: string?)
+local function buildLoader(source: ModuleScript, label: string?)
 	return function ()
-		const elapsed = runAndTime(require, source)
-		const name = label or source.Name
+		local elapsed = runAndTime(require, source)
+		local name = label or source.Name
 		return name, elapsed
 	end
 end
 
 
 function Bundle.load(source: ModuleScript, label: string?)
-	const load = buildLoader(source, label)
-	const name, elapsed = load()
+	local load = buildLoader(source, label)
+	local name, elapsed = load()
 	print(`[Bundle]: "{name}" loaded! ({formatTime(elapsed)})`)
 end
 
 
-const function buildBulkLoader(this: group)
+local function buildBulkLoader(this: group)
 	return function ()
 		-- why would you do this?
 		table.clear(this.raw)
 		local totalElapsed = 0
 		
 		for index, source in this.sources do
-			const load = buildLoader(source)
-			const _, elapsed = load()
+			local load = buildLoader(source)
+			local _, elapsed = load()
 			
 			totalElapsed += elapsed
 			this.raw[index] = {
