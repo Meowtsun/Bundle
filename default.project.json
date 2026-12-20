@@ -1,0 +1,6 @@
+{
+    "name": "bundle",
+    "tree": {
+        "$path": "src"
+    }
+}
